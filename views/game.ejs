@@ -1,0 +1,21 @@
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div class="lcol"><div class="hud panel tl"><canvas class="av" data-av="<%= player.avatar %>" width="48" height="48"></canvas>
+    <div><b><%= player.name %></b><br>Shift Time <b id="time">04:00</b><br><small id="cost"></small></div></div>
+  <div class="hud panel pri" id="pri"></div></div>
+  <div class="hud panel mmw"><canvas id="mm" width="120" height="65"></canvas></div>
+  <div class="hud panel mi" id="mi"></div>
+  <div class="hud panel inv">Inventory<br><div id="inv"></div></div>
+  <div class="hud hot">
+    <button data-a="inspect" title="Inspect (I)">🔍<small>1</small></button><button data-a="repair" title="Repair (R)">🔧<small>2</small></button>
+    <button data-a="pickup" title="Ambil suku cadang di gudang (E)">⚙<small>3</small></button><button data-a="wait" title="Tunggu (Spasi)">⏳<small>4</small></button></div>
+  <div class="hud panel ph">Plant Health <b id="phv"></b><div class="bar" style="width:100%"><i id="ph"></i></div></div>
+  <div id="toast" hidden></div><div id="end" hidden></div>
+  <div id="help" class="panel"><h3>Cara main</h3><ol>
+    <li>Jalan (WASD / panah) ke bangunan <b>GUDANG</b>, lalu tekan <b>E</b> untuk ambil suku cadang (maks 3). Letak mesin dan gudang diacak setiap shift.</li>
+    <li>Dekati mesin yang bertanda <b>!</b>, lalu tekan <b>R</b> untuk memperbaikinya (butuh 1 suku cadang, 3 langkah).</li>
+    <li>Tekan <b>I</b> di dekat mesin untuk melihat suhu, getaran, dan sisa umurnya, supaya bisa dirawat sebelum rusak.</li>
+    <li>Setiap langkah = 1 detik. Spasi untuk menunggu.</li></ol><p>Tekan tombol apa saja untuk mulai.</p></div>
+</div>
+<script>window.PLAYER={id:<%= player.id %>,avatar:<%= player.avatar %>};</script>
+<script src="/js/engine.js"></script><script src="/js/game.js"></script>

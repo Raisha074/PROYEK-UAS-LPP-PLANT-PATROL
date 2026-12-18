@@ -1,0 +1,23 @@
+<div class="banner"><h1>PLAYER MANAGEMENT</h1><div>Manage your technicians</div></div>
+<section class="pm">
+  <div class="panel"><h3>Player List</h3>
+    <% if(!all.length){ %><p>Belum ada teknisi. Isi nama lalu tekan Add Player.</p><% } %>
+    <% all.forEach((p,i)=>{ %><a class="row <%= sel&&sel.id===p.id?'on':'' %>" href="/players/<%= p.id %>/use">
+      <canvas class="av" data-av="<%= p.avatar %>" width="48" height="48"></canvas><span><b><%= p.name %></b><br>Score: <%= p.total %></span><%= i===0?'♛':'' %></a><% }) %>
+  </div>
+  <form class="panel detail" method="post" action="/players">
+    <div class="port"><canvas data-av="<%= sel?sel.avatar:0 %>" width="128" height="128"></canvas></div>
+    <div>
+      <input name="name" value="<%= sel?sel.name:'' %>" maxlength="16" placeholder="Nama teknisi" aria-label="Nama teknisi" required>
+      <div class="avs"><% [0,1,2,3].forEach(i=>{ %><label><input type="radio" name="avatar" value="<%= i %>" <%= (sel?sel.avatar:0)===i?'checked':'' %>><canvas data-av="<%= i %>" width="32" height="32"></canvas></label><% }) %></div>
+      <% if(sel){ %><div>🏆 Total Score : <%= sel.total %></div><div>▶ Shifts Played : <%= sel.played %></div><div>★ Best Score : <%= sel.best %></div><% } %>
+    </div>
+    <% if(err){ %><div class="err"><%= err %></div><% } %>
+    <div class="acts">
+      <button class="btn y" formaction="/players">＋ Add Player</button>
+      <% if(sel){ %><button class="btn" formaction="/players/<%= sel.id %>/update">✎ Edit</button>
+      <button class="btn r" formaction="/players/<%= sel.id %>/delete" onclick="return confirm('Hapus pemain ini beserta riwayat shift-nya?')">🗑 Delete</button><% } %>
+    </div>
+  </form>
+</section>
+<a class="btn back" href="/">← Back to Menu</a>

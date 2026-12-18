@@ -1,0 +1,10 @@
+<div class="badge panel"><canvas class="av" data-av="<%= cur?cur.avatar:0 %>" width="48" height="48"></canvas>
+<div>Player: <%= cur?cur.name:'-' %><br>Total Score: <%= cur?cur.total:0 %> 🏆</div></div>
+<main class="menu">
+  <div class="logo"><span class="l1">PLANT</span><span class="l2">PATROL</span></div><br>
+  <div class="tag panel">Maintain • Inspect • Keep the Factory Running</div>
+  <a class="btn y" href="<%= cur?'/game/'+cur.id:'/players' %>">▶ Start Shift</a>
+  <a class="btn" href="/players">👤 Player Management</a>
+  <a class="btn" href="/history">🕒 Shift History</a>
+</main>
+<div class="ver panel">v1.0.0</div>

@@ -1,0 +1,15 @@
+<div class="banner"><h1>SHIFT RESULTS</h1><div><%= sh.outcome==='win'?'Great work, team!':'Shift gagal: '+sh.reason %></div></div>
+<div class="res">
+  <div class="panel"><canvas data-av="<%= sh.Player.avatar %>" width="128" height="128"></canvas><h2><%= sh.Player.name %></h2>
+    <div class="score">🏆 Score: <%= sh.score %></div>
+    <p>Shift Time: <b><%= fmt(sh.steps) %></b></p><p>Machines Repaired: <b><%= sh.repaired %> / <%= sh.failures %></b></p>
+    <p>Downtime Cost: <b>$<%= sh.cost %></b></p><p>Availability: <b><%= Math.round(sh.availability*100) %>%</b></p></div>
+  <div class="panel"><h3>♛ TOP PERFORMERS</h3>
+    <% top.forEach((t,i)=>{ %><div class="row <%= t.id===sh.id?'on':'' %>"><b><%= i+1 %></b><canvas data-av="<%= t.Player.avatar %>" width="36" height="36"></canvas><span><%= t.Player.name %></span><b><%= t.score %></b></div><% }) %>
+    <h3>🎁 REWARDS EARNED</h3>
+    <div class="rw"><span>🪙 +<%= Math.round(sh.score*5) %><br>Credits</span><span>🔧 +<%= sh.repaired %><br>Tools</span><span>⚙ +<%= sh.outcome==='win'?2:0 %><br>Parts</span></div></div>
+  <div class="panel"><h3>♛ AI RECOMMENDATION</h3><canvas data-robot width="64" height="64" style="width:64px;height:64px"></canvas>
+    <p><%= sh.recommendation %></p>
+    <a class="btn y" href="/game/<%= sh.PlayerId %>">▶ Continue</a><a class="btn" href="/">⌂ Back to Menu</a>
+    <a href="/shifts/<%= sh.id %>/report">Unduh laporan shift</a></div>
+</div>

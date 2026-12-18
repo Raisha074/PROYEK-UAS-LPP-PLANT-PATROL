@@ -1,0 +1,8 @@
+<div class="banner"><h1>SHIFT HISTORY</h1><div>Peringkat dan shift terakhir</div></div>
+<section class="pm" style="grid-template-columns:1fr 1.5fr">
+  <div class="panel"><h3>Peringkat</h3><table><% all.forEach((p,i)=>{ %><tr><td><%= i+1 %></td><td><%= p.name %></td><td><%= p.total %></td></tr><% }) %></table></div>
+  <div class="panel"><h3>Shift terakhir</h3><table><tr><th>Pemain</th><th>Skor</th><th>Avail.</th><th>Biaya</th><th>Hasil</th></tr>
+    <% shifts.forEach(h=>{ %><tr><td><a href="/shifts/<%= h.id %>"><%= h.Player.name %></a></td><td><%= h.score %></td><td><%= Math.round(h.availability*100) %>%</td><td>$<%= h.cost %></td><td><%= h.outcome==='win'?'Menang':'Kalah' %></td></tr><% }) %></table>
+    <% if(!shifts.length){ %><p>Belum ada shift.</p><% } %></div>
+</section>
+<a class="btn back" href="/">← Back to Menu</a>

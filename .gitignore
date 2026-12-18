@@ -1,0 +1,4 @@
+node_modules/
+plant.sqlite
+reports/
+.env
